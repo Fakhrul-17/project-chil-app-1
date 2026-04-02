@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Chill</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-auth">
+  <div class="card">
+    <div class="logo center">
+  <img src="assets/Logo.png" alt="logo">
+  <span>CHILL</span>
+</div>
+    <div class="subtitle">Masuk ke akun kamu</div>
+
+    <input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Kata sandi">
+
+<button class="primary" onclick="login()">Masuk</button>
+
+    <a href="#" class="link">Lupa kata sandi?</a>
+    <a href="Register.html" class="link">Belum punya akun? Daftar</a>
+
+    <button class="google">
+  <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" class="google-icon">
+  Masuk dengan Google
+</button>
+
+  </div>
+</div>
+
+<script>
+function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  // Validasi sederhana
+  if(username === "" || password === "") {
+    alert("Username dan password wajib diisi!");
+  } else {
+    // Simpan login (opsional)
+    localStorage.setItem("login", "true");
+
+    // Redirect ke home
+    window.location.href = "home.html";
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register Chill</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-auth">
+  <div class="card">
+  <div class="logo center">
+  <img src="assets/logo.png" alt="logo">
+  <span>CHILL</span>
+</div>
+    <div class="subtitle">Buat akun baru</div>
+
+    <input type="text" id="regUsername" placeholder="Username">
+<input type="password" id="regPassword" placeholder="Kata sandi">
+<input type="password" id="regConfirm" placeholder="Konfirmasi sandi">
+
+<button class="primary" onclick="register()">Daftar</button>
+
+    <a href="index.html" class="link">Sudah punya akun? Masuk</a>
+
+    <button class="google">
+  <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" class="google-icon">
+  Daftar dengan Google
+</button>
+
+  </div>
+</div>
+
+<script>
+function register() {
+  const user = document.getElementById("regUsername").value;
+  const pass = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  if(user === "" || pass === "" || confirm === "") {
+    alert("Semua field harus diisi!");
+  } else if(pass !== confirm) {
+    alert("Password tidak sama!");
+  } else {
+    alert("Berhasil daftar!");
+
+    // Redirect ke login
+    window.location.href = "index.html";
+  }
+}
+</script>
+
+</body>
+</html>
